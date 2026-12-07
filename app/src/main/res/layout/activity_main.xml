@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B090A"
+    tools:context=".MainActivity">
+
+    <!-- Brasão de Caveira Central no Topo -->
+    <ImageView
+        android:id="@+id/imgBrasaoTopo"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="36dp"
+        android:contentDescription="Brasão de Caveira"
+        android:src="@drawable/ic_skull_dark"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Caveira Esquerda do Título -->
+    <ImageView
+        android:id="@+id/skullEsq"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginEnd="10dp"
+        android:alpha="0.85"
+        android:src="@drawable/ic_skull_dark"
+        app:layout_constraintBottom_toBottomOf="@+id/tituloHome"
+        app:layout_constraintEnd_toStartOf="@+id/tituloHome"
+        app:layout_constraintTop_toTopOf="@+id/tituloHome"
+        app:tint="#8B1E1E" />
+
+    <!-- Título Gótico -->
+    <TextView
+        android:id="@+id/tituloHome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="serif"
+        android:letterSpacing="0.12"
+        android:shadowColor="#990000"
+        android:shadowDx="0"
+        android:shadowDy="4"
+        android:shadowRadius="12"
+        android:text="NOVO VIAJANTE"
+        android:textColor="#D4AF37"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imgBrasaoTopo" />
+
+    <!-- Caveira Direita do Título -->
+    <ImageView
+        android:id="@+id/skullDir"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="10dp"
+        android:alpha="0.85"
+        android:src="@drawable/ic_skull_dark"
+        app:layout_constraintBottom_toBottomOf="@+id/tituloHome"
+        app:layout_constraintStart_toEndOf="@+id/tituloHome"
+        app:layout_constraintTop_toTopOf="@+id/tituloHome"
+        app:tint="#8B1E1E" />
+
+    <!-- Ornamento Rúnico com Espadas -->
+    <TextView
+        android:id="@+id/ornamentoRunico"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:letterSpacing="0.25"
+        android:text="— ⚔ † ⚔ —"
+        android:textColor="#7A1C1C"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tituloHome" />
+
+    <!-- Painel / Altar que envolve os campos -->
+    <LinearLayout
+        android:id="@+id/containerAltar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="24dp"
+        android:background="@drawable/bg_altar_card"
+        android:orientation="vertical"
+        android:padding="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/ornamentoRunico">
+
+        <EditText
+            android:id="@+id/editNome"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:background="@drawable/bg_input_dark_fantasy"
+            android:drawableStart="@drawable/ic_skull_dark"
+            android:drawablePadding="12dp"
+            android:drawableTint="#786C5E"
+            android:fontFamily="serif"
+            android:hint="Nome do Aventureiro"
+            android:inputType="textPersonName"
+            android:paddingStart="14dp"
+            android:paddingEnd="16dp"
+            android:textColor="#E8DFCA"
+            android:textColorHint="#786C5E"
+            android:textSize="15sp" />
+
+        <EditText
+            android:id="@+id/telefone"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_input_dark_fantasy"
+            android:drawableStart="@drawable/ic_skull_dark"
+            android:drawablePadding="12dp"
+            android:drawableTint="#786C5E"
+            android:fontFamily="serif"
+            android:hint="Corvo ou Mensageiro"
+            android:inputType="phone"
+            android:paddingStart="14dp"
+            android:paddingEnd="16dp"
+            android:textColor="#E8DFCA"
+            android:textColorHint="#786C5E"
+            android:textSize="15sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSalvar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_btn_dark_fantasy"
+            android:fontFamily="serif"
+            android:letterSpacing="0.1"
+            android:text="☠ SELAR PACTO ☠"
+            android:textColor="#F2E8CF"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtMensagemPacto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="serif"
+            android:gravity="center"
+            android:textColor="#D4AF37"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvClientes"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintBottom_toTopOf="@+id/txtRodape"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/containerAltar" />
+
+    <!-- Detalhe gótico no rodapé -->
+    <TextView
+        android:id="@+id/txtRodape"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:fontFamily="serif"
+        android:letterSpacing="0.15"
+        android:text="† GRIMÓRIO DE REGISTROS †"
+        android:textColor="#3D3126"
+        android:textSize="11sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
