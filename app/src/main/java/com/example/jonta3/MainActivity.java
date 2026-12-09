@@ -19,7 +19,7 @@ import com.example.jonta3.models.DadosInvalidosException;
 import android.graphics.Color;
 import android.view.View;
 import android.widget.TextView;
-import com.example.jonta3.repositories.ClienteRepositorio;
+import com.example.jonta3.repositories.ClienteDAO;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -28,8 +28,8 @@ public class MainActivity extends AppCompatActivity {
     private Button btnSalvar;
     private TextView txtMensagemPacto;
     private ClienteAdapter adapter;
-    private final ClienteRepositorio repo =
-            new ClienteRepositorio();
+    private ClienteDAO dao;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,13 +42,14 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        dao = new ClienteDAO(this);
         editNome = findViewById(R.id.editNome);
         telefone = findViewById(R.id.telefone);
         btnSalvar = findViewById(R.id.btnSalvar);
         txtMensagemPacto = findViewById(R.id.txtMensagemPacto);
         RecyclerView rv = findViewById(R.id.rvClientes);
         rv.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new ClienteAdapter(repo.listar());
+        adapter = new ClienteAdapter(dao.listar());
         rv.setAdapter(adapter);
 
 
@@ -59,15 +60,15 @@ public class MainActivity extends AppCompatActivity {
 
             try {
                 ClienteValidador.validar(nome,tel);
-                repo.adicionar(nome.trim(), tel.trim());
-                adapter.atualizar(repo.listar());
+                dao.adicionar(nome.trim(), tel.trim());
+                adapter.atualizar(dao.listar());
                 txtMensagemPacto.setTextColor(Color.parseColor("#D4AF37"));
                 txtMensagemPacto.setText("⚔ Pacto selado! Viajante registrado. ⚔");
                 txtMensagemPacto.setVisibility(View.VISIBLE);
                 Toast.makeText(this, "Pacto selado! Viajante registrado.", Toast.LENGTH_SHORT).show();
                 editNome.setText("");
                 telefone.setText("");
-                Log.d("LISTA", "Total: " + repo.listar().size());
+                Log.d("LISTA", "Total: " + dao.listar().size());
 
             }catch (DadosInvalidosException e){
                 txtMensagemPacto.setTextColor(Color.parseColor("#B22222"));
