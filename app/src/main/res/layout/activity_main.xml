@@ -168,7 +168,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/containerAltar" />
 
-    <!-- Detalhe gótico no rodapé -->
     <TextView
         android:id="@+id/txtRodape"
         android:layout_width="wrap_content"

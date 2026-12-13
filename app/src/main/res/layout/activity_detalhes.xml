@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainDetalhes"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B090A"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tituloDetalhes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:fontFamily="serif"
+        android:letterSpacing="0.12"
+        android:text="REGISTRO DO VIAJANTE"
+        android:textColor="#D4AF37"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/txtIdViajante"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFamily="serif"
+        android:text="Selo #0"
+        android:textColor="#7A1C1C"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tituloDetalhes" />
+
+    <LinearLayout
+        android:id="@+id/containerEdicao"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_altar_card"
+        android:orientation="vertical"
+        android:padding="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txtIdViajante">
+
+        <EditText
+            android:id="@+id/editNomeDetalhes"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:background="@drawable/bg_input_dark_fantasy"
+            android:drawableStart="@drawable/ic_skull_dark"
+            android:drawablePadding="12dp"
+            android:drawableTint="#786C5E"
+            android:fontFamily="serif"
+            android:hint="Nome do Aventureiro"
+            android:inputType="textPersonName"
+            android:paddingStart="14dp"
+            android:paddingEnd="16dp"
+            android:textColor="#E8DFCA"
+            android:textColorHint="#786C5E"
+            android:textSize="15sp" />
+
+        <EditText
+            android:id="@+id/editTelefoneDetalhes"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_input_dark_fantasy"
+            android:drawableStart="@drawable/ic_skull_dark"
+            android:drawablePadding="12dp"
+            android:drawableTint="#786C5E"
+            android:fontFamily="serif"
+            android:hint="Corvo ou Mensageiro"
+            android:inputType="phone"
+            android:paddingStart="14dp"
+            android:paddingEnd="16dp"
+            android:textColor="#E8DFCA"
+            android:textColorHint="#786C5E"
+            android:textSize="15sp" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnAtualizar"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_btn_dark_fantasy"
+            android:fontFamily="serif"
+            android:text="⚔ ALTERAR PACTO ⚔"
+            android:textColor="#F2E8CF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnExcluir"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="14dp"
+            android:background="#4A0E0E"
+            android:fontFamily="serif"
+            android:text="☠ QUEIMAR REGISTRO ☠"
+            android:textColor="#F2E8CF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnVoltar"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_marginTop="20dp"
+        android:background="@android:color/transparent"
+        android:fontFamily="serif"
+        android:text="← Voltar ao Grimório"
+        android:textColor="#D4AF37"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/containerEdicao" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
