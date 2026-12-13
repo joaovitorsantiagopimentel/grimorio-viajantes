@@ -1,9 +1,12 @@
 package com.example.jonta3.repositories; // mesmo pacote do DbHelper
 
+
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
+import android.database.SQLException;
 import android.database.sqlite.SQLiteDatabase;
+import android.util.Log;
 
 import com.example.jonta3.models.Cliente;
 
@@ -11,33 +14,107 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ClienteDAO {
+    private static final String TAG = "ClienteDAO";
     private final DBHelper helper;
 
     public ClienteDAO(Context context) {
         helper = new DBHelper(context);
     }
 
-    public void adicionar(String nome, String telefone) {
-        ContentValues v = new ContentValues();
-        v.put("nome", nome);
-        v.put("telefone", telefone);
+    public boolean adicionar(String nome, String telefone) {
+        SQLiteDatabase db = null;
+        try {
+            ContentValues v = new ContentValues();
+            v.put("nome", nome);
+            v.put("telefone", telefone);
 
-        SQLiteDatabase db = helper.getWritableDatabase();
-        db.insert("cliente", null, v);
-        db.close();
+            db = helper.getWritableDatabase();
+            long resultado = db.insertOrThrow("cliente", null, v);
+            return resultado != -1;
+        }catch (SQLException e){
+            Log.e(TAG, "Erro ao inserir viajante no banco." + e.getMessage(), e);
+            return false;
+        }finally {
+            if (db != null && db.isOpen()) db.close();
+        }
     }
 
     public List<Cliente> listar() {
         List<Cliente> lista = new ArrayList<>();
-        SQLiteDatabase db = helper.getReadableDatabase();
-        Cursor c = db.rawQuery(
-                "SELECT id, nome, telefone FROM cliente ORDER BY nome", null);
+        SQLiteDatabase db = null;
+        Cursor c = null;
+        try{
+            db = helper.getWritableDatabase();
+            c = db.rawQuery(
+                    "SELECT id, nome, telefone FROM cliente ORDER BY nome", null);
 
-        while (c.moveToNext()) {
-            lista.add(new Cliente(c.getInt(0), c.getString(1), c.getString(2)));
+            while (c.moveToNext()) {
+                lista.add(new Cliente(c.getInt(0), c.getString(1), c.getString(2)));
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Erro ao listar viajantes." + e.getMessage(), e);
+        }finally {
+            if (c != null) c.close();
+            if(db != null && db.isOpen()) db.close();
         }
-        c.close();
-        db.close();
         return lista;
+    }
+
+    public Cliente buscarPorId(int id){
+        SQLiteDatabase db = null;
+        Cursor c = null;
+        try{
+            db = helper.getReadableDatabase();
+            c = db.rawQuery("SELECT id, nome, telefone FROM cliente WHERE id = ?",
+                    new String[]{String.valueOf(id)}
+            );
+            if (c.moveToFirst()){
+                return new Cliente(c.getInt(0), c.getString(1), c.getString(2));
+            }
+        }catch (SQLException e){
+            Log.e(TAG, "Erro ao buscar viajante por ID(" + id + "):" + e.getMessage(), e);
+        }finally {
+            if(c != null) c.close();
+            if(db != null && db.isOpen()) db.close();
+        }
+        return null;
+    }
+
+    public boolean atualizar(int id, String nome, String telefone){
+        SQLiteDatabase db = null;
+        try {
+            ContentValues v = new ContentValues();
+            v.put("nome", nome);
+            v.put("telefone", telefone);
+
+            db = helper.getWritableDatabase();
+            int linhasAfetadas = db.update("cliente", v, "id = ?",
+                    new String[]{String.valueOf(id)}
+            );
+            return linhasAfetadas > 0;
+        }catch (SQLException e){
+            Log.e(TAG, "Erro ao atualizar viajante  ID(" + id + "):" + e.getMessage(), e);
+            return false;
+        }finally {
+            if (db != null && db.isOpen()) db.close();
+        }
+    }
+
+    public boolean excluir(int id) {
+        SQLiteDatabase db = null;
+        try {
+            db = helper.getWritableDatabase();
+            int linhasExcluidas = db.delete(
+                    "cliente",
+                    "id = ?",
+                    new String[]{String.valueOf(id)}
+            );
+            return linhasExcluidas > 0;
+        } catch (SQLException e) {
+            Log.e(TAG, "Erro ao excluir viajante ID (" + id + "): " + e.getMessage(), e);
+            return false;
+        } finally {
+            if (db != null && db.isOpen()) db.close();
+        }
     }
 }
